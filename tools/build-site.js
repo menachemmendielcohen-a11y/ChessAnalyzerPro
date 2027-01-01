@@ -12,8 +12,9 @@ fs.writeFileSync(urlFile, SITE + '\n');
 const VERSION = require('../app/package.json').version;
 const TODAY = new Date().toISOString().slice(0, 10);
 
+const BOOK_ICON = '<svg viewBox="0 0 24 24" width="82%" fill="#fff"><path d="M11.2 7C9 5.4 6 5 3.5 5.3v12.2c2.7-.2 5.5.2 7.7 1.7zM12.8 7c2.2-1.600 5.200-2 7.700-1.700v12.200c-2.700-.2-5.500.2-7.700 1.700z"/></svg>';
 const CLS = [
-  ['brilliant', '!!'], ['great', '!'], ['best', '★'], ['good', '✓'],
+  ['brilliant', '!!'], ['great', '!'], ['best', '★'], ['good', '✓'], ['book', BOOK_ICON],
   ['inaccuracy', '?!'], ['mistake', '?'], ['blunder', '??'], ['miss', '✕'],
 ];
 
@@ -44,7 +45,7 @@ const L = {
       featTitle: 'היכולות המרכזיות',
       featLead: 'כל מה שצריך כדי להבין איפה שיחקתם טוב, איפה טעיתם ואיך להשתפר – בתוכנה לניתוח שחמט בחינם.',
       feats: [
-        ['🏷️', 'סיווג איכות לכל מהלך', 'מבריק, מצוין, הטוב ביותר, טוב, אי־דיוק, טעות, טעות חמורה והחמצה – עם סמל וצבע, ליד המהלך וגם על הלוח.'],
+        ['🏷️', 'סיווג איכות לכל מהלך', 'מבריק, מצוין, הטוב ביותר, טוב, תאוריה (Book), אי־דיוק, טעות, טעות חמורה והחמצה – עם סמל וצבע, ליד המהלך וגם על הלוח.'],
         ['🎯', 'שלושת המהלכים המומלצים', 'בכל עמדה מוצגים שלושה חיצים על הלוח: ירוק למהלך הטוב ביותר, כחול לשני וכתום לשלישי.'],
         ['📊', 'מד יתרון', 'מד אנכי לצד הלוח מראה מי מוביל, עם הערכה מספרית של המנוע שמתעדכנת בכל מהלך.'],
         ['💯', 'אחוזי דיוק וסיכום משחק', 'דיוק (Accuracy) לכל שחקן וספירה של המהלכים המבריקים, המצוינים, הטעויות והטעויות החמורות.'],
@@ -52,12 +53,13 @@ const L = {
         ['🔌', 'Stockfish מובנה, בלי אינטרנט', 'מנוע שחמט חינמי למחשב שמותקן יחד עם התוכנה ופועל אוטומטית ברקע. כל הניתוח נעשה אצלכם במחשב.'],
       ],
       legendTitle: 'מה אומר כל סימון?',
-      legendLead: 'התוכנה מסווגת כל מהלך לפי השינוי בסיכויי הניצחון שמחשב המנוע.',
+      legendLead: 'התוכנה מסווגת כל מהלך לפי השינוי בסיכויי הניצחון שמחשב המנוע, ומזהה מהלכי תאוריה לפי מאגר פתיחות מובנה.',
       cls: {
         brilliant: ['מהלך מבריק', 'מהלך יוצא דופן, לרוב הקרבת כלי שהמנוע מאשר.'],
         great: ['מהלך מצוין', 'המהלך היחיד ששומר על העמדה או על היתרון.'],
         best: ['המהלך הטוב ביותר', 'בדיוק מה שהמנוע ממליץ.'],
         good: ['מהלך טוב', 'מהלך נכון, גם אם לא המדויק ביותר.'],
+        book: ['מהלך תאוריה (Book)', 'מהלך מוכר מתאוריית הפתיחות.'],
         inaccuracy: ['אי־דיוק', 'מהלך מעט פחות מוצלח.'],
         mistake: ['טעות', 'מהלך שפוגע במצב השחקן.'],
         blunder: ['טעות חמורה', 'מהלך שפוגע בעמדה בצורה משמעותית.'],
@@ -142,7 +144,7 @@ const L = {
       featTitle: 'Key features',
       featLead: 'Everything you need from a chess game analysis tool to see where you played well, where you went wrong and how to improve.',
       feats: [
-        ['🏷️', 'A quality label for every move', 'Brilliant, Great, Best, Good, Inaccuracy, Mistake, Blunder and Miss – with an icon and colour, next to the move and on the board.'],
+        ['🏷️', 'A quality label for every move', 'Brilliant, Great, Best, Good, Book, Inaccuracy, Mistake, Blunder and Miss – with an icon and colour, next to the move and on the board.'],
         ['🎯', 'Top three engine moves', 'Three arrows on the board in every position: green for the best move, blue for the second and orange for the third.'],
         ['📊', 'Evaluation bar', 'A vertical bar beside the board shows who is ahead, with the engine\'s numeric evaluation updated on every move.'],
         ['💯', 'Accuracy and game summary', 'An accuracy percentage for each player and a count of brilliant moves, great moves, mistakes and blunders.'],
@@ -150,12 +152,13 @@ const L = {
         ['🔌', 'Stockfish built in, fully offline', 'A free chess engine that installs together with the program and starts automatically in the background. All analysis stays on your PC.'],
       ],
       legendTitle: 'What does each mark mean?',
-      legendLead: 'Each move is classified by how much it changed the winning chances calculated by the engine.',
+      legendLead: 'Each move is classified by how much it changed the winning chances calculated by the engine. Theory moves are recognised from a built-in opening list.',
       cls: {
         brilliant: ['Brilliant', 'An exceptional move, usually a piece sacrifice the engine approves.'],
         great: ['Great move', 'The only move that holds the position or keeps the advantage.'],
         best: ['Best move', 'Exactly what the engine recommends.'],
         good: ['Good move', 'A sound move, even if not the most precise.'],
+        book: ['Book move', 'A known move from opening theory.'],
         inaccuracy: ['Inaccuracy', 'A slightly weaker move.'],
         mistake: ['Mistake', 'A move that hurts the player\'s position.'],
         blunder: ['Blunder', 'A move that seriously damages the position.'],
