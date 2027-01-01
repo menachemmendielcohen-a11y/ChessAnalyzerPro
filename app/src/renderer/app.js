@@ -788,7 +788,7 @@ function renderQuality() {
     return;
   }
   const text = t.reason[r.reason].replace('{b}', Math.round(r.wpBefore)).replace('{a}', Math.round(r.wpAfter));
-  const showBest = !r.isBest && r.bestSan && r.cls !== 'best';
+  const showBest = !r.isBest && r.bestSan && r.cls !== 'best' && r.cls !== 'book';
   el.innerHTML =
     `<div class="q-head">${ico(r.cls)}<span class="q-san">${num} ${esc(m.san)}</span><span class="t-${r.cls}">${esc(t.cls[r.cls])}</span>${tag}</div>` +
     `<div class="q-text">${esc(text)}</div>` +

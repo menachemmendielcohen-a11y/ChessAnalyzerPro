@@ -1,7 +1,7 @@
 {
   "name": "chess-analyzer-pro",
   "productName": "Chess Analyzer Pro",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Free chess game analysis software with the Stockfish engine built in",
   "main": "src/main.js",
   "license": "GPL-3.0-or-later",
@@ -11,7 +11,8 @@
     "start": "npm run bundle && electron .",
     "dist": "npm run bundle && electron-builder --win nsis --x64",
     "bundle:ext": "esbuild ../extension/src/content.js --bundle --outfile=../extension/content.js --format=iife --target=chrome110 --alias:chess.js=./node_modules/chess.js",
-    "test": "node ../tools/test-analysis.mjs"
+    "test": "node ../tools/test-book.mjs && node ../tools/test-analysis.mjs",
+    "bundle:bm": "esbuild ../extension-best-moves/src/content.js --bundle --outfile=../extension-best-moves/content.js --format=iife --target=chrome116 --alias:chess.js=./node_modules/chess.js"
   },
   "dependencies": {
     "chess.js": "^1.0.0"

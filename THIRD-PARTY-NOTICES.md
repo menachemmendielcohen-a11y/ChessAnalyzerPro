@@ -21,6 +21,11 @@ It includes or depends on the following third-party works.
 - Copyright (C) Colin M.L. Burnett. License: GPLv2 or later (used here under GPLv3).
 - Source: <https://github.com/lichess-org/lila/tree/master/public/piece/cburnett>
 
+## Opening list (lichess-org/chess-openings)
+
+- Used to generate `app/src/renderer/book-data.js`. License: CC0 1.0 (public domain).
+- Source: <https://github.com/lichess-org/chess-openings>
+
 ## chess.js
 
 - Copyright (c) Jeff Hlywa. License: BSD 2-Clause.

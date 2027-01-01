@@ -1,8 +1,9 @@
 // Chess Analyzer Pro - PGN loading and move classification.
 // Copyright (C) 2026 Chess Analyzer Pro contributors. Licensed under GPL-3.0-or-later.
 import { Chess } from 'chess.js';
+import { BOOK_POSITIONS } from './book-data.js';
 
-export const CLASSES = ['brilliant', 'great', 'best', 'good', 'inaccuracy', 'mistake', 'blunder', 'miss'];
+export const CLASSES = ['brilliant', 'great', 'best', 'good', 'book', 'inaccuracy', 'mistake', 'blunder', 'miss'];
 
 const VAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
 
@@ -155,8 +156,24 @@ function isSacrifice(move) {
   return moved - captured - (minAtt >= 100 ? 0 : minAtt) >= 2;
 }
 
+// Opening theory: a move is a book move when it reaches a position from the opening list.
+const BOOK = new Set(BOOK_POSITIONS.split('\n'));
+export function isBookMove(move) {
+  return BOOK.has(move.fenAfter.split(' ').slice(0, 2).join(' '));
+}
+
 // Classify move k (played from position k, reaching position k+1).
+// Book moves get their own class; loss and accuracy still come from the engine.
 export function classifyMove(game, k, evals, prevResults) {
+  const res = classifyByEngine(game, k, evals, prevResults);
+  if (res && isBookMove(game.moves[k])) {
+    res.cls = 'book';
+    res.reason = 'book';
+  }
+  return res;
+}
+
+function classifyByEngine(game, k, evals, prevResults) {
   const move = game.moves[k];
   const before = evals[k];
   const after = evals[k + 1];
